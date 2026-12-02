@@ -1,34 +1,62 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel for Rust + React Starter Kit
 
-## About Laravel
+This starter kit pairs Laravel for Rust 0.1.4 with the React, Tailwind, and shadcn/ui layouts from the [Laravel React starter kit](https://github.com/laravel/react-starter-kit/tree/50a9f6c1011183b6a005eda47625f910ea99fb80). Rust handles routing, sessions, validation, and persistence. Inertia connects the Rust handlers to the React pages.
 
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+## Run locally
 
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Modern frontends in React or Vue with [Inertia](https://laravel.com/rust/docs/inertia).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
+Use Rust 1.99 or later and Node.js 24 LTS. On a fresh checkout, create your local environment file and install the frontend dependencies.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```sh
+cp .env.example .env
+npm ci
+cargo run -- key:generate
+```
 
-## Learning Laravel
+New installations use a local SQLite file and serve at `http://localhost:8000`. To use PostgreSQL, set `DB_CONNECTION=postgres` and `DATABASE_URL` to your PostgreSQL URL in `.env`. Then migrate and start the application.
 
-Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
+```sh
+cargo run -- migrate
+npm run dev
+```
 
-## Code of Conduct
+The development command runs the Rust server, queue worker, and Vite together. Register from the welcome page, then follow the verification link in the worker output to open the dashboard. Locally, `MAIL_MAILER=log` writes verification and password reset links to the application log. Configure a mail provider and run a queue worker for delivery in production.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Features
 
-## Security Vulnerabilities
+| Area | Features |
+| --- | --- |
+| Welcome and dashboard | Upstream artwork and typography, responsive dashboard, collapsible sidebar, breadcrumbs, and account menu |
+| Authentication | Registration, login, remember me, logout, forgotten passwords, and password resets |
+| Email verification | Signed links, resend, and verified access to the dashboard |
+| Profile | Edit name and email, verify a changed address, and delete the account after entering the current password |
+| Security | Recent password confirmation, password changes, and request throttling |
+| Appearance | Light, dark, and system themes with persistent theme and sidebar preferences |
+| Layout options | Sidebar and header application layouts, and simple, card, and split authentication layouts |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+To switch the application or authentication layout, change the layout import in `resources/js/layouts/app-layout.tsx` or `resources/js/layouts/auth-layout.tsx`.
+
+Three settings in `.env` control the optional authentication flows. All default to `true`.
+
+| Setting | Effect when set to `false` |
+| --- | --- |
+| `AUTH_REGISTRATION` | Closes public sign-up and hides registration links. Existing users can still log in. |
+| `AUTH_EMAIL_VERIFICATION` | Allows dashboard and settings access before email verification and skips verification mail. |
+| `AUTH_PASSWORD_CONFIRMATION` | Opens Security settings without a separate password prompt. Changing a password and deleting an account still require the current password. |
+
+The production password rule requires at least 12 characters with mixed case, a number, and a symbol. Authenticator-based two-factor authentication, recovery codes, passkeys, and compromised-password checks are unavailable in Laravel for Rust 0.1.4. PHP’s Chisel installer and Wayfinder route generator are specific to the upstream toolchain.
+
+## Checks
+
+```sh
+cargo test
+cargo clippy --all-targets -- -D warnings
+npm run types:check
+npm run check
+npm run build:ssr
+```
+
+The Rust tests use isolated databases. When running tests against PostgreSQL, the configured role needs permission to create databases.
 
 ## License
 
-Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+The starter kit is distributed under the [MIT license](LICENSE.md).
