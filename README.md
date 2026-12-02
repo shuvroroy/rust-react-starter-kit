@@ -32,6 +32,7 @@ The development command runs the Rust server, queue worker, and Vite together. R
 | Security | Recent password confirmation, password changes, and request throttling |
 | Appearance | Light, dark, and system themes with persistent theme and sidebar preferences |
 | Layout options | Sidebar and header application layouts, and simple, card, and split authentication layouts |
+| Teams (optional) | Personal and shared teams, team dashboards, owner/admin/member roles, and email invitations |
 
 To switch the application or authentication layout, change the layout import in `resources/js/layouts/app-layout.tsx` or `resources/js/layouts/auth-layout.tsx`.
 
@@ -39,9 +40,13 @@ Three settings in `.env` control the optional authentication flows. All default 
 
 | Setting | Effect when set to `false` |
 | --- | --- |
-| `AUTH_REGISTRATION` | Closes public sign-up and hides registration links. Existing users can still log in. |
+| `AUTH_REGISTRATION` | Closes public sign-up. With teams enabled, an invitee can still register with the invited email address through the emailed link. |
 | `AUTH_EMAIL_VERIFICATION` | Allows dashboard and settings access before email verification and skips verification mail. |
 | `AUTH_PASSWORD_CONFIRMATION` | Opens Security settings without a separate password prompt. Changing a password and deleting an account still require the current password. |
+
+Teams are off by default. Run `cargo run -- migrate`, set `AUTH_TEAMS=true` in `.env`, and restart the app. Existing users receive a personal team on their next visit. Use the team switcher to create or switch teams and **Settings → Teams** to manage members and invitations. Turning the feature off preserves memberships.
+
+Team invitations expire after three days. Run the queue worker to deliver invitation emails and the scheduler (`schedule:run` every minute) to prune expired invitations daily. The team screens follow the [Laravel React teams starter kit](https://github.com/laravel/react-starter-kit/tree/4221483dfd493f9e1e67c7167d706ace2fff9f22).
 
 The production password rule requires at least 12 characters with mixed case, a number, and a symbol. Authenticator-based two-factor authentication, recovery codes, passkeys, and compromised-password checks are unavailable in Laravel for Rust 0.1.4. PHP’s Chisel installer and Wayfinder route generator are specific to the upstream toolchain.
 
