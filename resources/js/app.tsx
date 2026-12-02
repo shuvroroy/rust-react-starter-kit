@@ -34,7 +34,8 @@ void createInertiaApp({
         );
     },
     progress: {
-        color: '#4B5563',
+        delay: 0,
+        color: 'var(--navigation-progress)',
     },
 });
 
