@@ -8,7 +8,7 @@ Use Rust 1.99 or later and Node.js 24 LTS. On a fresh checkout, create your loca
 
 ```sh
 cp .env.example .env
-npm ci
+npm install
 cargo run -- key:generate
 ```
 

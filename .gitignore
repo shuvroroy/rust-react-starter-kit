@@ -1,8 +1,10 @@
 # Rust
 /target
+/Cargo.lock
 
 # Node and Vite
 /node_modules
+/package-lock.json
 /.vite
 
 # Vite build output and dev server hot file
