@@ -3,6 +3,7 @@ use laravel::foundation::ApplicationBuilder;
 use laravel::validation::PasswordRule;
 use laravel::{Application, inertia, model};
 
+use crate::config::AuthFeatures;
 use crate::http::middleware::HandleInertiaRequests;
 use crate::models::User;
 use crate::routes;
@@ -19,9 +20,10 @@ pub fn configure() -> ApplicationBuilder {
                 app.instance(PasswordRule::min(12).mixed_case().numbers().symbols());
             }
         })
-        .with_routing(|routing, _| {
+        .with_routing(|routing, config| {
+            let features = *config.section::<AuthFeatures>();
             routing
-                .web(routes::web::routes)
+                .web(move |route| routes::web::routes(route, &features))
                 .api(routes::api::routes)
                 .channels(routes::channels::routes)
                 .health("/up");
