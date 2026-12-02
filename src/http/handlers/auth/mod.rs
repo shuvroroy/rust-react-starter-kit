@@ -1,7 +1,7 @@
 pub mod confirmation;
 mod password_resets;
 mod registration;
-mod sessions;
+pub(super) mod sessions;
 mod verification;
 
 use laravel::auth::{Authenticate, RedirectIfAuthenticated};
@@ -9,12 +9,42 @@ use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
 use crate::config::AuthFeatures;
+use crate::http::handlers::teams::invitations;
+
+#[laravel::query]
+pub struct InvitationQuery {
+    invitation: Option<String>,
+}
+
+impl InvitationQuery {
+    async fn context(&self) -> laravel::Result<Option<invitations::InvitationContext>> {
+        if !laravel::config().section::<AuthFeatures>().teams {
+            return Ok(None);
+        }
+        invitations::context(self.invitation.as_deref()).await
+    }
+
+    async fn registration_context(
+        &self,
+        features: &AuthFeatures,
+        session: &Session,
+    ) -> laravel::Result<Option<invitations::InvitationContext>> {
+        let invitation = self
+            .context()
+            .await?
+            .filter(|invite| session.has(&invite.session_key()));
+        if invitation.is_none() && !features.registration {
+            laravel::abort!(404);
+        }
+        Ok(invitation)
+    }
+}
 
 pub fn routes(route: &mut Router, features: &AuthFeatures) {
     route.middleware(RedirectIfAuthenticated).group(|route| {
         route.get("/login", sessions::create);
         route.post("/login", sessions::store);
-        if features.registration {
+        if features.registration || features.teams {
             route.get("/register", registration::create);
             route.post("/register", registration::store);
         }
