@@ -36,6 +36,8 @@ async fn registration_signs_in_the_user_and_emails_a_verification_link(app: Appl
         .filter(User::email.eq("taylor@example.com"))
         .first_or_fail()
         .await?;
+    assert!(user.current_team_id.is_none());
+    app.assert_database_count("teams", 0).await;
     response.assert_redirect_to("/dashboard").assert_authenticated_as(&user);
     app.get("/dashboard")
         .with_cookies_from(&response)
