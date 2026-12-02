@@ -52,7 +52,13 @@ jobs:
             - name: Lint
               run: cargo clippy --all-targets -- -D warnings
 
-            - name: Test
+            - name: Test with PostgreSQL
+              run: cargo test
+
+            - name: Test with SQLite
+              env:
+                  DB_CONNECTION: sqlite
+                  DATABASE_URL: 'sqlite::memory:'
               run: cargo test
 
     frontend:
