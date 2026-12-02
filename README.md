@@ -25,7 +25,7 @@ The development command runs the Rust server, queue worker, and Vite together. R
 
 | Area | Features |
 | --- | --- |
-| Welcome and dashboard | Upstream artwork and typography, responsive dashboard, collapsible sidebar, breadcrumbs, and account menu |
+| Welcome and dashboard | Illustrated Rust welcome page with the installed framework version, responsive dashboard, collapsible sidebar, breadcrumbs, and account menu |
 | Authentication | Registration, login, remember me, logout, forgotten passwords, and password resets |
 | Email verification | Signed links, resend, and verified access to the dashboard |
 | Profile | Edit name and email, verify a changed address, and delete the account after entering the current password |
