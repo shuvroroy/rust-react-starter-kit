@@ -1,4 +1,4 @@
-import { Form } from '@inertiajs/react';
+import { Form, usePage } from '@inertiajs/react';
 import { useRef } from 'react';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
@@ -16,6 +16,7 @@ import {
 import { Label } from '@/components/ui/label';
 
 export default function DeleteUser() {
+    const { teamsEnabled } = usePage().props;
     const passwordInput = useRef<HTMLInputElement>(null);
 
     return (
@@ -40,9 +41,9 @@ export default function DeleteUser() {
                     <DialogContent>
                         <DialogTitle>Are you sure you want to delete your account?</DialogTitle>
                         <DialogDescription>
-                            Once your account is deleted, all of its resources and data will also be permanently
-                            deleted. Please enter your password to confirm you would like to permanently delete your
-                            account.
+                            Deleting your account permanently deletes your data.{' '}
+                            {teamsEnabled && 'Every team you own will be deleted, and its members will lose access. '}
+                            Enter your password to confirm.
                         </DialogDescription>
 
                         <Form

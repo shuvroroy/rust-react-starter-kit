@@ -1,3 +1,6 @@
+import TeamInvitationAlert from '@/components/team-invitation-alert';
+import { invitationAuthUrl } from '@/lib/team-urls';
+import type { TeamInvitationContext } from '@/types';
 import { Form, Head } from '@inertiajs/react';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
@@ -8,15 +11,17 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 
 type Props = {
+    teamInvitation?: TeamInvitationContext | null;
     passwordRules: string;
 };
 
-export default function Register({ passwordRules }: Props) {
+export default function Register({ passwordRules, teamInvitation }: Props) {
     return (
         <>
             <Head title="Register" />
+            {teamInvitation && <TeamInvitationAlert invitation={teamInvitation} action="Register" />}
             <Form
-                action="/register"
+                action={invitationAuthUrl('/register', teamInvitation)}
                 method="post"
                 resetOnSuccess={['password', 'password_confirmation']}
                 disableWhileProcessing
@@ -49,6 +54,8 @@ export default function Register({ passwordRules }: Props) {
                                     tabIndex={2}
                                     autoComplete="email"
                                     name="email"
+                                    defaultValue={teamInvitation?.email}
+                                    readOnly={!!teamInvitation}
                                     placeholder="email@example.com"
                                 />
                                 <InputError message={errors.email} />
@@ -84,13 +91,13 @@ export default function Register({ passwordRules }: Props) {
 
                             <Button type="submit" className="mt-2 w-full" tabIndex={5} data-test="register-user-button">
                                 {processing && <Spinner />}
-                                Create account
+                                {teamInvitation ? 'Create account and join team' : 'Create account'}
                             </Button>
                         </div>
 
                         <div className="text-center text-sm text-muted-foreground">
                             Already have an account?{' '}
-                            <TextLink href="/login" tabIndex={6}>
+                            <TextLink href={invitationAuthUrl('/login', teamInvitation)} tabIndex={6}>
                                 Log in
                             </TextLink>
                         </div>

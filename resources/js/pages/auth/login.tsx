@@ -1,3 +1,6 @@
+import TeamInvitationAlert from '@/components/team-invitation-alert';
+import { invitationAuthUrl } from '@/lib/team-urls';
+import type { TeamInvitationContext } from '@/types';
 import { Form, Head, usePage } from '@inertiajs/react';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
@@ -9,17 +12,19 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 
 type Props = {
+    teamInvitation?: TeamInvitationContext | null;
     status?: string;
     canResetPassword: boolean;
 };
 
-export default function Login({ status, canResetPassword }: Props) {
+export default function Login({ status, canResetPassword, teamInvitation }: Props) {
     const { canRegister } = usePage().props;
 
     return (
         <>
             <Head title="Log in" />
 
+            {teamInvitation && <TeamInvitationAlert invitation={teamInvitation} action="Log in" />}
             <Form action="/login" method="post" resetOnSuccess={['password']} className="flex flex-col gap-6">
                 {({ processing, errors }) => (
                     <>
@@ -30,6 +35,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                     id="email"
                                     type="email"
                                     name="email"
+                                    defaultValue={teamInvitation?.email}
                                     required
                                     autoFocus
                                     tabIndex={1}
@@ -79,7 +85,7 @@ export default function Login({ status, canResetPassword }: Props) {
                         {canRegister && (
                             <div className="text-center text-sm text-muted-foreground">
                                 Don't have an account?{' '}
-                                <TextLink href="/register" tabIndex={5}>
+                                <TextLink href={invitationAuthUrl('/register', teamInvitation)} tabIndex={5}>
                                     Sign up
                                 </TextLink>
                             </div>

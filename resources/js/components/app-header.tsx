@@ -3,6 +3,7 @@ import { BookOpen, Folder, LayoutGrid, Menu, Search } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { Breadcrumbs } from '@/components/breadcrumbs';
+import { TeamSwitcher } from '@/components/team-switcher';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -18,20 +19,13 @@ import { UserMenuContent } from '@/components/user-menu-content';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { useInitials } from '@/hooks/use-initials';
 import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
+import { dashboardUrl } from '@/lib/team-urls';
 import { cn, toUrl } from '@/lib/utils';
 import type { BreadcrumbItem, NavItem } from '@/types';
 
 type Props = {
     breadcrumbs?: BreadcrumbItem[];
 };
-
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: '/dashboard',
-        icon: LayoutGrid,
-    },
-];
 
 const rightNavItems: NavItem[] = [
     {
@@ -51,7 +45,9 @@ const activeItemStyles = 'text-neutral-900 dark:bg-neutral-800 dark:text-neutral
 export function AppHeader({ breadcrumbs = [] }: Props) {
     const [menuOpen, setMenuOpen] = useMobileNavigation();
     const page = usePage();
-    const { auth } = page.props;
+    const { auth, teamsEnabled, currentTeam } = page.props;
+    const dashboard = dashboardUrl(currentTeam);
+    const mainNavItems: NavItem[] = [{ title: 'Dashboard', href: dashboard, icon: LayoutGrid }];
     const getInitials = useInitials();
     const { isCurrentUrl, whenCurrentUrl } = useCurrentUrl();
 
@@ -115,7 +111,7 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                         </Sheet>
                     </div>
 
-                    <Link href="/dashboard" prefetch className="flex items-center space-x-2">
+                    <Link href={dashboard} prefetch className="flex items-center space-x-2">
                         <AppLogo />
                     </Link>
 
@@ -188,6 +184,7 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                                 {auth.user && <UserMenuContent user={auth.user} />}
                             </DropdownMenuContent>
                         </DropdownMenu>
+                        {teamsEnabled && <TeamSwitcher inHeader />}
                     </div>
                 </div>
             </div>

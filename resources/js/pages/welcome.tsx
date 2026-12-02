@@ -2,13 +2,14 @@ import '../../css/welcome.css';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { ArrowUpRight, BookOpen, Terminal } from 'lucide-react';
 import crateArtwork from '../../images/cargo-crate.svg';
+import { dashboardUrl } from '@/lib/team-urls';
 
 type WelcomeProps = {
     frameworkVersion: string;
 };
 
 export default function Welcome({ frameworkVersion }: WelcomeProps) {
-    const { auth, canRegister } = usePage().props;
+    const { auth, canRegister, currentTeam } = usePage().props;
 
     return (
         <>
@@ -18,7 +19,7 @@ export default function Welcome({ frameworkVersion }: WelcomeProps) {
                     <nav aria-label="Account" className="flex items-center justify-end gap-4">
                         {auth.user ? (
                             <Link
-                                href="/dashboard"
+                                href={dashboardUrl(currentTeam)}
                                 className="inline-block rounded-sm border border-(--nav-border) px-5 py-1.5 text-sm leading-normal hover:border-(--nav-border-hover)"
                             >
                                 Dashboard

@@ -1,3 +1,4 @@
+import type { Team } from '@/types/teams';
 import type { Auth } from '@/types/auth';
 import type { FlashToast } from '@/types/ui';
 
@@ -13,6 +14,9 @@ declare module '@inertiajs/core' {
         sharedPageProps: {
             name: string;
             auth: Auth;
+            teamsEnabled: boolean;
+            currentTeam: Team | null;
+            teams: Team[];
             canRegister: boolean;
             sidebarOpen: boolean;
             [key: string]: unknown;
