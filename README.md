@@ -1,6 +1,6 @@
 # Laravel for Rust + React Starter Kit
 
-This starter kit pairs Laravel for Rust 0.1.5 with the React, Tailwind, and shadcn/ui layouts from the [Laravel React starter kit](https://github.com/laravel/react-starter-kit/tree/50a9f6c1011183b6a005eda47625f910ea99fb80). Rust handles routing, sessions, validation, and persistence. Inertia connects the Rust handlers to the React pages. The Chisel installer and Wayfinder route generator are specific to the upstream PHP kit.
+This starter kit pairs Laravel for Rust 0.2 with the React, Tailwind, and shadcn/ui layouts from the [Laravel React starter kit](https://github.com/laravel/react-starter-kit/tree/50a9f6c1011183b6a005eda47625f910ea99fb80). Rust handles routing, sessions, validation, and persistence. Inertia connects the Rust handlers to the React pages. The Chisel installer and Wayfinder route generator are specific to the upstream PHP kit.
 
 ## Run locally
 
